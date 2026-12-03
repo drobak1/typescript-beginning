@@ -3,19 +3,22 @@ const createTaskName = (
   category?: string,
   uppercase = false
  ) : string => {
-  if (category) {
-    if (!uppercase) {
-      return `${category} ${name}`;
-    } else {
-      return `${category} ${name}`.toUpperCase();
-    }
-  } else {
-    if(!uppercase) {
-      return name;
-    } else {
-      return name.toUpperCase();
-    }
-  }
+  // if (category) {
+  //   if (!uppercase) {
+  //     return `${category} ${name}`;
+  //   } else {
+  //     return `${category} ${name}`.toUpperCase();
+  //   }
+  // } else {
+  //   if(!uppercase) {
+  //     return name;
+  //   } else {
+  //     return name.toUpperCase();
+  //   }
+  // }
+  const result = category ? `[${category}] ${name}` : name;
+
+  return uppercase ? result.toUpperCase() : result;
  }
 console.log(createTaskName("Learn TypeScript"))
 console.log(createTaskName("Learn TypeScript", "IT"))
@@ -54,7 +57,7 @@ const filterNumbers = (
   condition: (a: number) => boolean
 ): number[] => {
   const filter: number[] = [];
-  for (let num of numbers) {
+  for (const num of numbers) {
     if (condition(num)) {
       filter.push(num)
     }
@@ -65,7 +68,7 @@ const filterNumbers = (
 const numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
 const evenNumbers = filterNumbers(numbers, (a) => a % 2 === 0);
-const oddNumbers = filterNumbers(numbers, (a) => a % 2 === 1);
+const oddNumbers = filterNumbers(numbers, (a) => a % 2 !== 0);
 const greaterThanFive = filterNumbers(numbers, (a) => a > 5);
 
 console.log(evenNumbers);
@@ -109,12 +112,12 @@ const updateTaskCompleted = (
   completed: boolean
 ) => {
   const task = getTaskById(id);
-  if (task) {
-    task.completed = completed;
-    return task;
-  } else {
-    return null;
-  }
+
+  if (!task) return null;
+
+  task.completed = completed;
+  return task;
+
 }
 
 console.log(updateTaskCompleted(1, true));
@@ -145,3 +148,45 @@ const printTasks = (): void => {
 };
 
 printTasks();
+
+const getTasksAsync = async () => {
+  return tasks;
+}
+
+const tasksWithAwait = await getTasksAsync(); //type arr of tasks
+const tasksWithou = getTasksAsync(); //typ promise
+
+const isTaskExists = async (id: number): Promise<boolean> => {
+  return !!getTaskById(id);
+}
+
+console.log(isTaskExists(1));
+console.log(isTaskExists(100));
+console.log(await isTaskExists(1));
+console.log(await isTaskExists(100));
+
+
+function combine(firstValue: number, secondValue: number): number;
+
+function combine(firstValue: string, secondValue: string): string;
+
+function combine(firstValue: number | string, secondValue: number | string): number | string {
+  if (typeof firstValue === "number" && typeof secondValue === "number") {
+    return firstValue + secondValue
+  }
+  if (typeof firstValue === "string" && typeof secondValue === "string") {
+    return firstValue + secondValue;
+  }
+   throw new Error("Both parameters must be numbers or both must be strings.")
+}
+
+const a = combine(10, 20); // type number
+const b = combine("Hello", "World"); //type string
+// const c = combine(10, "20")
+
+
+const getName = async () => "Petr";
+
+const ab = getName;
+const bc = getName();
+const c = await getName();

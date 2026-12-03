@@ -44,6 +44,9 @@ const user : {
 user.role = "admin";
 user.settings.language = "en";
 user.settings.darkMode = !user.settings.darkMode;
+// user.role = "moderator";
+// user.settings.language = "de";
+// user.settings.darkMode = !user.settings.darkMode;
 
 const tasks: {
   id: number,
