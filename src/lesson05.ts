@@ -249,8 +249,8 @@ const manager: Manager = {
   salary: 1500,
   department: "IT",
   teamSize: 15,
-  createdAt: new Date(2022),
-  updatedAt: new Date(2025)
+  createdAt: new Date("2022"),
+  updatedAt: new Date("2025")
 }
 
 // 6. Vytvoř funkci printPerson:
@@ -275,7 +275,7 @@ printPerson(manager);
 // 1. Vytvoř type alias Identifiable:
 //    - id: number
 type Identifiable = {
-  id: number;
+  readonly id: number;
 };
 
 // 2. Vytvoř type alias Timestamped:
@@ -320,7 +320,6 @@ const post: Post = {
 const publishPost = (post: Post): Post => {
   return {
     ...post,
-    id: id++,
     published: true,
     updatedAt: new Date
   }
