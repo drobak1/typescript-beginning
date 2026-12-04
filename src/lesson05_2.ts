@@ -72,7 +72,6 @@ const createTask = (input: CreateTaskInput): Task => {
     priority: input.priority ?? 3,
     createdAt: now,
     updatedAt: now,
-    
   }
 
   tasks.push(task);

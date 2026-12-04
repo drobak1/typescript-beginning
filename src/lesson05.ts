@@ -105,7 +105,7 @@ product1.price = 499;
 //    - návratový typ bude string
 
 const getProductDescription = (product: Product): string => {
-  return product.description ? product.description : "No description available";
+  return  product.description ?? "No description available";
 }
 
 // 6. Otestuj funkci pro oba produkty.
@@ -184,19 +184,19 @@ const order: Order = {
 //    - vrací number
 
 const calculateOrderTotal = (order : Order): number => {
-  const orderItems = order.items;
-  return orderItems.reduce(
-    (total, item) => total + (item.price * item.quantity), 0);
-}
+  return order.items.reduce(
+    (total, item) => total + item.price * item.quantity,
+    0
+  );
+};
 
 // 6. Vytvoř funkci getOrderItemNames:
 //    - přijímá Order
 //    - vrací pole názvů všech položek
 
 const getOrderItemNames = (order: Order): string[] => {
-  const orderItems = order.items;
-  return orderItems.map(item => item.name)
-}
+  return order.items.map(item => item.name);
+};
 
 // 7. Otestuj obě funkce.
 console.log(calculateOrderTotal(order));
